@@ -278,7 +278,7 @@
         "password": "",
         "port": 22,
         "saves": [],
-        "timeoutSec": "500",
+        "timeoutSec": "600",
         "username": "applos"
       }
     },
@@ -521,8 +521,8 @@
       "id": "n16",
       "type": "report",
       "position": {
-        "x": 407,
-        "y": 759
+        "x": 429,
+        "y": 781
       },
       "data": {
         "fileName": "report",
