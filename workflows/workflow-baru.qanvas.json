@@ -1,0 +1,22 @@
+{
+  "app": "QAnvas",
+  "format": 1,
+  "syntax": 2,
+  "name": "Workflow baru",
+  "profiles": [],
+  "vars": [],
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "start",
+      "position": {
+        "x": 40,
+        "y": 120
+      },
+      "data": {
+        "name": "Start"
+      }
+    }
+  ],
+  "edges": []
+}
