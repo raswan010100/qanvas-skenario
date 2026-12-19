@@ -1,0 +1,1140 @@
+{
+  "app": "QAnvas",
+  "format": 1,
+  "syntax": 2,
+  "name": "Contoh workflow",
+  "profiles": [],
+  "vars": [],
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "start",
+      "position": {
+        "x": 429,
+        "y": 77
+      },
+      "data": {
+        "name": "Start"
+      }
+    },
+    {
+      "id": "n3",
+      "type": "verify",
+      "position": {
+        "x": 913,
+        "y": 77
+      },
+      "data": {
+        "combine": "all",
+        "conditions": [
+          {
+            "left": "{{judul}}",
+            "op": "contains",
+            "right": "Example",
+            "trim": true
+          }
+        ],
+        "name": "Cek judul",
+        "onFail": "stop"
+      }
+    },
+    {
+      "id": "n4",
+      "type": "upload",
+      "position": {
+        "x": 11,
+        "y": 1122
+      },
+      "data": {
+        "fileId": "",
+        "fileName": "",
+        "fileUrl": "",
+        "host": "",
+        "name": "Upload File",
+        "password": "",
+        "port": 22,
+        "protocol": "sftp",
+        "remotePath": "/var/www/uploads/",
+        "source": "local",
+        "username": ""
+      }
+    },
+    {
+      "id": "n5",
+      "type": "database",
+      "position": {
+        "x": 913,
+        "y": 165
+      },
+      "data": {
+        "database": "qdbe2e",
+        "dbType": "postgres",
+        "dest": "run",
+        "file": "",
+        "fileName": "hasil-query",
+        "host": "10.121.88.20",
+        "localPath": "",
+        "name": "Database",
+        "password": "",
+        "port": 5535,
+        "queries": [
+          {
+            "check": "none",
+            "column": "",
+            "expect": "",
+            "saveMode": "table",
+            "saveVar": "data_approval",
+            "sql": "SELECT \n   AP.\"interestRateMin\", \n   AP.\"loanTermMin\", \n   AP.\"loanTermMax\", \n   AP.\"plafonMin\", \n   AP.\"plafonMax\", \n   AD.\"riskPremium\", \n   LCRP.interest_rate \nFROM plos.\"ApplicationData\" AD \nLEFT JOIN plos.\"ProductProfile\" PP \n   ON AD.\"id\" = PP.\"applicationDataId\" \nLEFT JOIN plos.\"ApiLoansProducts\" AP \n   ON AP.\"externalId\" = PP.\"externalId\" \nLEFT JOIN osiris.\"lena_company_risk_premiums\" LCRP \n   ON LCRP.company_code = AD.\"companyCode\" \n   AND LCRP.valid_to = '9999-12-31' \nWHERE AD.\"companyCode\" = 'L000028' \n  AND PP.\"externalId\" = '24PL025' \nORDER BY AP.date DESC \nLIMIT 1"
+          }
+        ],
+        "readOnly": true,
+        "saveAs": "none",
+        "ssl": false,
+        "username": "userlena001"
+      }
+    },
+    {
+      "id": "n6",
+      "type": "generate",
+      "position": {
+        "x": 429,
+        "y": 165
+      },
+      "data": {
+        "badPct": 0,
+        "bom": false,
+        "columns": [
+          {
+            "kind": "pattern",
+            "name": "Nomor Aplikasi",
+            "value": "L000028{{alnum:23}}"
+          },
+          {
+            "kind": "pattern",
+            "name": "NPWP",
+            "value": "1234567890123456"
+          },
+          {
+            "kind": "fake",
+            "name": "Nama Debitur",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "NIK",
+            "value": "3171086312984567"
+          },
+          {
+            "kind": "pattern",
+            "name": "Jenis Debitur",
+            "value": "P"
+          },
+          {
+            "kind": "pattern",
+            "name": "Plafon",
+            "value": "000000070000000"
+          },
+          {
+            "kind": "pattern",
+            "name": "Mobile Phone Number",
+            "value": "08{{acak:10}}"
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks Char",
+            "value": ""
+          },
+          {
+            "format": "DD/MM/YYYY",
+            "kind": "pattern",
+            "name": "Tanggal_Lahir",
+            "value": "15081995"
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Tanggal",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Numeric",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Numeric",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Tanggal",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Numeric",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Char",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "ID Principal",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Nama_Sesuai_KTP_Tanpa_Gelar",
+            "value": "Misa Ahyar Auto1234"
+          },
+          {
+            "kind": "pattern",
+            "name": "Nama_Lengkap_Tanpa_Gelar",
+            "value": "Misa Ahyar Auto1234"
+          },
+          {
+            "kind": "pattern",
+            "name": "category_watchlist",
+            "value": ""
+          }
+        ],
+        "csvDelimiter": "|",
+        "dest": "run",
+        "fileName": "APPFILEIDV_L000028_24PL025_{{hari}}{{bulan}}{{tahun}}_{{jam}}{{menit}}{{detik}}",
+        "format": "csv",
+        "header": true,
+        "localPath": "",
+        "manual": "",
+        "mode": "columns",
+        "name": "Generate File",
+        "pdfTitle": "",
+        "rows": "1",
+        "rowsFrom": "",
+        "rowsMode": "fixed",
+        "seed": "",
+        "sheetName": "Data",
+        "whenShort": "blank"
+      }
+    },
+    {
+      "id": "n7",
+      "type": "upload",
+      "position": {
+        "x": 418,
+        "y": 352
+      },
+      "data": {
+        "fileId": "84fcc87ea5037f5f",
+        "fileName": "APPFILEIDV_L000032_24PL039_14122026_103906.csv",
+        "fileUrl": "",
+        "host": "10.121.91.230",
+        "name": "Upload File",
+        "password": "",
+        "port": 22,
+        "protocol": "sftp",
+        "remotePath": "/nasbcad/nas_los/DEV_CHN/co-borrowing/approvalfile/appfile-source/",
+        "source": "previous",
+        "username": "applos"
+      }
+    },
+    {
+      "id": "n8",
+      "type": "download",
+      "position": {
+        "x": 11,
+        "y": 1408
+      },
+      "data": {
+        "dest": "run",
+        "host": "",
+        "localPath": "",
+        "name": "Download File",
+        "password": "",
+        "port": 22,
+        "protocol": "sftp",
+        "remoteFile": "",
+        "username": ""
+      }
+    },
+    {
+      "id": "n9",
+      "type": "job",
+      "position": {
+        "x": 418,
+        "y": 451
+      },
+      "data": {
+        "authType": "password",
+        "command": "cd /bdb/app/los-source/job-execute && ./npl-validation.sh && ./approval-proccess-idv.sh",
+        "cwd": "",
+        "expectExit": 0,
+        "host": "10.121.91.230",
+        "keyPath": "~/.ssh/id_rsa",
+        "name": "Hit Job",
+        "passphrase": "",
+        "password": "",
+        "port": 22,
+        "saves": [],
+        "timeoutSec": "500",
+        "username": "applos"
+      }
+    },
+    {
+      "id": "n10",
+      "type": "job",
+      "position": {
+        "x": 11,
+        "y": 1254
+      },
+      "data": {
+        "authType": "password",
+        "command": "",
+        "cwd": "",
+        "expectExit": 0,
+        "host": "",
+        "keyPath": "~/.ssh/id_rsa",
+        "name": "Hit Job",
+        "passphrase": "",
+        "password": "",
+        "port": 22,
+        "saves": [],
+        "timeoutSec": 300,
+        "username": ""
+      }
+    },
+    {
+      "id": "n11",
+      "type": "scenario",
+      "position": {
+        "x": 418,
+        "y": 561
+      },
+      "data": {
+        "name": "Skenario UI",
+        "show": true,
+        "speed": "slow",
+        "steps": [
+          {
+            "action": "open",
+            "value": "https://10.121.91.230:7052/login",
+            "xpath": ""
+          },
+          {
+            "action": "type",
+            "value": "raswan_super_admin",
+            "xpath": "//*[@id=\"username\"]"
+          },
+          {
+            "action": "type",
+            "value": "P@ssw0rd",
+            "xpath": "//*[@id=\"password\"]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "/html/body/div[1]/div/div[2]/form/button"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"formData\"]/div[1]/center/label[1]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"btnSort\"]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"channelingApprovalChart\"]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"channelingApprovalChart\"]"
+          },
+          {
+            "action": "type",
+            "shot": "full",
+            "value": "{{noApp}}",
+            "xpath": "//*[@id=\"search-filter\"]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"dataTable\"]/tbody/tr/td[4]/a"
+          },
+          {
+            "action": "get",
+            "prop": "text",
+            "value": "",
+            "var": "channeling_partner_ui",
+            "xpath": "(//div[starts-with(text(),'Channeling Partner')]/following-sibling::div)[1]"
+          },
+          {
+            "action": "get",
+            "prop": "text",
+            "value": "",
+            "var": "debtor_name_ui",
+            "xpath": "(//div[starts-with(text(),'Debtor Name')]/following-sibling::div)[1]"
+          }
+        ],
+        "url": "https://10.121.91.230:7052/login"
+      }
+    },
+    {
+      "id": "n12",
+      "type": "generate",
+      "position": {
+        "x": -418,
+        "y": 770
+      },
+      "data": {
+        "badPct": 0,
+        "bom": false,
+        "columns": [
+          {
+            "kind": "seq",
+            "name": "id",
+            "start": 1,
+            "step": 1
+          },
+          {
+            "fake": "name",
+            "kind": "fake",
+            "name": "nama"
+          },
+          {
+            "fake": "email",
+            "kind": "fake",
+            "name": "email"
+          },
+          {
+            "kind": "list",
+            "name": "kota",
+            "value": "Jakarta, Bandung, Surabaya"
+          }
+        ],
+        "csvDelimiter": ",",
+        "dest": "run",
+        "fileName": "data-uji",
+        "format": "csv",
+        "header": true,
+        "localPath": "",
+        "manual": "",
+        "mode": "columns",
+        "name": "Generate File",
+        "pdfTitle": "",
+        "rows": 100,
+        "rowsFrom": "",
+        "rowsMode": "fixed",
+        "seed": "",
+        "sheetName": "Data",
+        "whenShort": "blank"
+      }
+    },
+    {
+      "id": "n13",
+      "type": "scenario",
+      "position": {
+        "x": -440,
+        "y": 528
+      },
+      "data": {
+        "name": "Skenario",
+        "steps": [
+          {
+            "action": "type",
+            "value": "simpleForm@authenticationtest.com",
+            "xpath": "//*[@id=\"email\"]"
+          },
+          {
+            "action": "type",
+            "value": "pa$$w0rd",
+            "xpath": "//*[@id=\"password\"]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "/html/body/div/div[1]/div[2]/form/input"
+          }
+        ],
+        "url": "https://authenticationtest.com/simpleFormAuth/"
+      }
+    },
+    {
+      "id": "n14",
+      "type": "scenario",
+      "position": {
+        "x": -484,
+        "y": 407
+      },
+      "data": {
+        "name": "Masuk Ke dashboard Two Step",
+        "show": true,
+        "steps": [
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"formData\"]/div[1]/center/label[1]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"btnSort\"]"
+          }
+        ],
+        "url": "https://10.121.91.230:7052/login"
+      }
+    },
+    {
+      "id": "n15",
+      "type": "scenario",
+      "position": {
+        "x": -418,
+        "y": 660
+      },
+      "data": {
+        "name": "Masuk Kedashboard Approval",
+        "show": true,
+        "steps": [
+          {
+            "action": "click",
+            "shot": "full",
+            "value": "",
+            "xpath": "//*[@id=\"channelingApprovalChart\"]"
+          },
+          {
+            "action": "type",
+            "value": "L00002863QZX3NJ84G1LCEQGDT1054",
+            "xpath": "//*[@id=\"search-filter\"]"
+          }
+        ],
+        "url": "https://10.121.91.230:7052/dashboard/process-monitoring"
+      }
+    },
+    {
+      "id": "n16",
+      "type": "report",
+      "position": {
+        "x": 407,
+        "y": 759
+      },
+      "data": {
+        "fileName": "report",
+        "html": true,
+        "logs": true,
+        "name": "Generate Report",
+        "pdf": true,
+        "title": "",
+        "vars": false
+      }
+    },
+    {
+      "id": "n17",
+      "type": "readfile",
+      "position": {
+        "x": 429,
+        "y": 264
+      },
+      "data": {
+        "extracts": [
+          {
+            "column": "Nomor Aplikasi",
+            "mode": "column",
+            "var": "noApp"
+          },
+          {
+            "column": "Nama Debitur",
+            "mode": "column",
+            "row": "1",
+            "var": "debtor_name_file"
+          }
+        ],
+        "header": true,
+        "name": "Baca File",
+        "path": "",
+        "sheet": "",
+        "source": "previous"
+      }
+    },
+    {
+      "id": "n18",
+      "type": "verify",
+      "position": {
+        "x": 407,
+        "y": 660
+      },
+      "data": {
+        "combine": "all",
+        "conditions": [
+          {
+            "left": "{{debtor_name_ui}}",
+            "op": "eq",
+            "right": ": {{debtor_name_file}}",
+            "trim": true
+          }
+        ],
+        "name": "Verify",
+        "onFail": "stop"
+      }
+    },
+    {
+      "id": "n19",
+      "type": "download",
+      "position": {
+        "x": 924,
+        "y": 253
+      },
+      "data": {
+        "dest": "run",
+        "host": "",
+        "localPath": "",
+        "name": "Download File",
+        "password": "",
+        "port": 22,
+        "protocol": "sftp",
+        "remoteFile": "",
+        "username": ""
+      }
+    },
+    {
+      "id": "n20",
+      "type": "download",
+      "position": {
+        "x": 924,
+        "y": 374
+      },
+      "data": {
+        "dest": "run",
+        "host": "",
+        "localPath": "",
+        "name": "Download File",
+        "password": "",
+        "port": 22,
+        "protocol": "sftp",
+        "remoteFile": "",
+        "username": ""
+      }
+    },
+    {
+      "id": "n21",
+      "type": "setvar",
+      "position": {
+        "x": 22,
+        "y": 1012
+      },
+      "data": {
+        "items": [
+          {
+            "value": "APPFILEIDV_L000028_24PL025_{{hari}}{{bulan}}{{tahun}}_{{jam}}{{menit}}{{detik}}",
+            "var": "appfile"
+          }
+        ],
+        "name": "Set Variabel"
+      }
+    },
+    {
+      "id": "n22",
+      "type": "start",
+      "position": {
+        "x": 11,
+        "y": 913
+      },
+      "data": {
+        "name": "Negative Approval"
+      }
+    },
+    {
+      "id": "n23",
+      "type": "start",
+      "position": {
+        "x": 1430,
+        "y": 23
+      },
+      "data": {
+        "name": "Start (salinan)"
+      }
+    },
+    {
+      "id": "n24",
+      "type": "generate",
+      "position": {
+        "x": 1430,
+        "y": 111
+      },
+      "data": {
+        "badPct": 0,
+        "bom": false,
+        "columns": [
+          {
+            "kind": "pattern",
+            "name": "Nomor Aplikasi",
+            "value": "L000028{{alnum:23}}"
+          },
+          {
+            "kind": "pattern",
+            "name": "NIK",
+            "value": "3171086312984567"
+          },
+          {
+            "kind": "pattern",
+            "name": "NPWP",
+            "value": "1234567890123456"
+          },
+          {
+            "kind": "pattern",
+            "name": "Jenis Debitur",
+            "value": "P"
+          },
+          {
+            "kind": "fake",
+            "name": "Nama Debitur",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Plafon",
+            "value": "000000070000000"
+          },
+          {
+            "kind": "pattern",
+            "name": "Mobile Phone Number",
+            "value": "08{{acak:10}}"
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks Char",
+            "value": ""
+          },
+          {
+            "format": "DD/MM/YYYY",
+            "kind": "pattern",
+            "name": "Tanggal_Lahir",
+            "value": "15081995"
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Tanggal",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Numeric",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Numeric",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Tanggal",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Numeric",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Remarks_Char",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "ID Principal",
+            "value": ""
+          },
+          {
+            "kind": "pattern",
+            "name": "Nama_Sesuai_KTP_Tanpa_Gelar",
+            "value": "Misa Ahyar Auto1234"
+          },
+          {
+            "kind": "pattern",
+            "name": "Nama_Lengkap_Tanpa_Gelar",
+            "value": "Misa Ahyar Auto1234"
+          },
+          {
+            "kind": "pattern",
+            "name": "category_watchlist",
+            "value": ""
+          }
+        ],
+        "csvDelimiter": "|",
+        "dest": "run",
+        "fileName": "APPFILEIDV_L000028_24PL025_{{hari}}{{bulan}}{{tahun}}_{{jam}}{{menit}}{{detik}}",
+        "format": "csv",
+        "header": true,
+        "localPath": "",
+        "manual": "",
+        "mode": "columns",
+        "name": "Generate File",
+        "pdfTitle": "",
+        "rows": "1",
+        "rowsFrom": "",
+        "rowsMode": "fixed",
+        "seed": "",
+        "sheetName": "Data",
+        "whenShort": "blank"
+      }
+    },
+    {
+      "id": "n25",
+      "type": "upload",
+      "position": {
+        "x": 1419,
+        "y": 298
+      },
+      "data": {
+        "fileId": "84fcc87ea5037f5f",
+        "fileName": "APPFILEIDV_L000032_24PL039_14122026_103906.csv",
+        "fileUrl": "",
+        "host": "10.121.91.230",
+        "name": "Upload File",
+        "password": "",
+        "port": 22,
+        "protocol": "sftp",
+        "remotePath": "/nasbcad/nas_los/DEV_CHN/co-borrowing/approvalfile/appfile-source/",
+        "source": "previous",
+        "username": "applos"
+      }
+    },
+    {
+      "id": "n26",
+      "type": "job",
+      "position": {
+        "x": 1419,
+        "y": 397
+      },
+      "data": {
+        "authType": "password",
+        "command": "cd /bdb/app/los-source/job-execute && ./npl-validation.sh && ./approval-proccess-idv.sh",
+        "cwd": "",
+        "expectExit": 0,
+        "host": "10.121.91.230",
+        "keyPath": "~/.ssh/id_rsa",
+        "name": "Hit Job",
+        "passphrase": "",
+        "password": "",
+        "port": 22,
+        "saves": [],
+        "timeoutSec": "500",
+        "username": "applos"
+      }
+    },
+    {
+      "id": "n27",
+      "type": "scenario",
+      "position": {
+        "x": 1419,
+        "y": 507
+      },
+      "data": {
+        "name": "Skenario UI",
+        "show": true,
+        "speed": "slow",
+        "steps": [
+          {
+            "action": "open",
+            "value": "https://10.121.91.230:7052/login",
+            "xpath": ""
+          },
+          {
+            "action": "type",
+            "value": "raswan_super_admin",
+            "xpath": "//*[@id=\"username\"]"
+          },
+          {
+            "action": "type",
+            "value": "P@ssw0rd",
+            "xpath": "//*[@id=\"password\"]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "/html/body/div[1]/div/div[2]/form/button"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"formData\"]/div[1]/center/label[1]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"btnSort\"]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"channelingApprovalChart\"]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"channelingApprovalChart\"]"
+          },
+          {
+            "action": "type",
+            "shot": "full",
+            "value": "{{noApp}}",
+            "xpath": "//*[@id=\"search-filter\"]"
+          },
+          {
+            "action": "click",
+            "value": "",
+            "xpath": "//*[@id=\"dataTable\"]/tbody/tr/td[4]/a"
+          },
+          {
+            "action": "get",
+            "prop": "text",
+            "value": "",
+            "var": "channeling_partner_ui",
+            "xpath": "(//div[starts-with(text(),'Channeling Partner')]/following-sibling::div)[1]"
+          },
+          {
+            "action": "get",
+            "prop": "text",
+            "value": "",
+            "var": "debtor_name_ui",
+            "xpath": "(//div[starts-with(text(),'Debtor Name')]/following-sibling::div)[1]"
+          }
+        ],
+        "url": "https://10.121.91.230:7052/login"
+      }
+    },
+    {
+      "id": "n28",
+      "type": "report",
+      "position": {
+        "x": 1408,
+        "y": 705
+      },
+      "data": {
+        "fileName": "report",
+        "html": true,
+        "logs": true,
+        "name": "Generate Report",
+        "pdf": true,
+        "title": "",
+        "vars": false
+      }
+    },
+    {
+      "id": "n29",
+      "type": "readfile",
+      "position": {
+        "x": 1430,
+        "y": 210
+      },
+      "data": {
+        "extracts": [
+          {
+            "column": "Nomor Aplikasi",
+            "mode": "column",
+            "var": "noApp"
+          },
+          {
+            "column": "Nama Debitur",
+            "mode": "column",
+            "row": "1",
+            "var": "debtor_name_file"
+          }
+        ],
+        "header": true,
+        "name": "Baca File",
+        "path": "",
+        "sheet": "",
+        "source": "previous"
+      }
+    },
+    {
+      "id": "n30",
+      "type": "verify",
+      "position": {
+        "x": 1408,
+        "y": 606
+      },
+      "data": {
+        "combine": "all",
+        "conditions": [
+          {
+            "left": "{{debtor_name_ui}}",
+            "op": "eq",
+            "right": ": {{debtor_name_file}}",
+            "trim": true
+          }
+        ],
+        "name": "Verify",
+        "onFail": "stop"
+      }
+    },
+    {
+      "id": "n31",
+      "type": "api",
+      "position": {
+        "x": -88,
+        "y": 1584
+      },
+      "data": {
+        "authType": "none",
+        "body": "",
+        "bodyType": "none",
+        "failOnHttpError": true,
+        "form": [],
+        "headers": [],
+        "method": "GET",
+        "name": "Hit API",
+        "password": "",
+        "saves": [
+          {
+            "path": "",
+            "source": "status",
+            "var": "status_api"
+          }
+        ],
+        "timeoutSec": 30,
+        "token": "",
+        "url": "",
+        "username": ""
+      }
+    },
+    {
+      "id": "n32",
+      "type": "generate",
+      "position": {
+        "x": -374,
+        "y": 220
+      },
+      "data": {
+        "badPct": 0,
+        "bom": false,
+        "columns": [
+          {
+            "kind": "pattern",
+            "name": "id",
+            "start": 1,
+            "step": 1,
+            "value": "makan{{acak:3}}"
+          },
+          {
+            "fake": "name",
+            "kind": "pattern",
+            "name": "nama",
+            "value": "{{id}}"
+          },
+          {
+            "kind": "pattern",
+            "name": "kolom3",
+            "value": ""
+          }
+        ],
+        "csvDelimiter": ",",
+        "dest": "run",
+        "fileName": "data-uji",
+        "format": "csv",
+        "header": true,
+        "localPath": "",
+        "manual": "",
+        "mode": "columns",
+        "name": "Generate File",
+        "pdfTitle": "",
+        "rows": 100,
+        "rowsFrom": "",
+        "rowsMode": "fixed",
+        "seed": "",
+        "sheetName": "Data",
+        "whenShort": "blank"
+      }
+    },
+    {
+      "id": "n33",
+      "type": "start",
+      "position": {
+        "x": -363,
+        "y": 22
+      },
+      "data": {
+        "name": "Start"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "n6",
+      "to": "n17"
+    },
+    {
+      "from": "n7",
+      "to": "n9"
+    },
+    {
+      "from": "n9",
+      "to": "n11"
+    },
+    {
+      "from": "n11",
+      "to": "n18"
+    },
+    {
+      "from": "n18",
+      "to": "n16"
+    },
+    {
+      "from": "n1",
+      "to": "n6"
+    },
+    {
+      "from": "n22",
+      "to": "n21"
+    },
+    {
+      "from": "n4",
+      "to": "n10"
+    },
+    {
+      "from": "n10",
+      "to": "n8"
+    },
+    {
+      "from": "n24",
+      "to": "n29"
+    },
+    {
+      "from": "n25",
+      "to": "n26"
+    },
+    {
+      "from": "n26",
+      "to": "n27"
+    },
+    {
+      "from": "n27",
+      "to": "n30"
+    },
+    {
+      "from": "n30",
+      "to": "n28"
+    },
+    {
+      "from": "n23",
+      "to": "n24"
+    },
+    {
+      "from": "n33",
+      "to": "n32"
+    },
+    {
+      "from": "n17",
+      "to": "n7"
+    }
+  ]
+}
